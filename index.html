@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f8fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Study Planner">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Study Planner</title>
+<style>
+:root{color-scheme:light;--bg:#f7f8fa;--card:#fff;--text:#20242b;--muted:#7b8491;--line:#e7eaf0;--accent:#3478d4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
+main{max-width:620px;margin:auto;padding:22px 16px 42px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 20px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted);font-weight:700}.title{font-size:27px;font-weight:750;margin-top:5px}.muted{color:var(--muted)}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0}.datebar{display:flex;align-items:center;justify-content:space-between;text-align:center}.datebar button,.smallbtn{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 13px;color:var(--text);font-size:17px}.datebar strong{display:block;font-size:16px}.datebar small{display:block;color:var(--muted);margin-top:4px}.datepick{width:100%;margin-top:14px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fafbfc;color:var(--text)}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.progressnum{font-size:32px;font-weight:750;margin-top:4px}.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:13px 0}.fill{height:100%;width:0;background:var(--accent);border-radius:9px;transition:width .2s}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}.stats div{font-size:12px;color:var(--muted)}.stats b{display:block;color:var(--text);font-size:16px;margin-top:5px}.heading{font-weight:700;margin:20px 2px 8px}.pill{font-size:11px;color:var(--muted);background:#f1f3f6;border-radius:7px;padding:5px 8px}.group{padding:4px 14px}.subhead{font-size:12px;color:var(--muted);font-weight:700;padding:13px 0 3px}.task{display:flex;align-items:center;gap:10px;min-height:47px;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{appearance:none;width:21px;height:21px;flex:none;border:1.5px solid #aab2bd;border-radius:6px;margin:0}.task input:checked{background:var(--accent);border-color:var(--accent)}.task input:checked:after{content:"✓";display:block;color:white;text-align:center;font-size:14px;line-height:19px}.task .time{font-size:11px;color:var(--muted);width:91px;flex:none;font-variant-numeric:tabular-nums}.task .name{font-size:14px;flex:1}.task.done .name{text-decoration:line-through;color:var(--muted)}textarea{width:100%;resize:vertical;min-height:85px;border:1px solid var(--line);border-radius:10px;padding:12px;background:#fafbfc;color:var(--text);font:14px inherit}button{cursor:pointer}button:disabled{opacity:.3}.subject{display:flex;justify-content:space-between;padding:8px 0;font-size:14px}.foot{text-align:center;font-size:11px;color:var(--muted);padding:16px 0}
+</style>
+</head>
+<body>
+<main>
+ <header class="top"><div><div class="eyebrow">MY ROUTINE</div><div class="title">Study Planner</div></div><div class="muted" style="font-size:11px;text-align:right">2026.12 — 2027.02<br>매일 같은 플랜</div></header>
+ <section class="card">
+  <div class="datebar"><button id="prev" aria-label="이전 날짜">‹</button><div><strong id="dateLabel"></strong><small id="dayLabel"></small></div><button id="next" aria-label="다음 날짜">›</button></div>
+  <div class="row" style="margin-top:14px"><span class="muted" style="font-size:12px">기간 내 날짜 이동</span><button class="smallbtn" id="today" style="font-size:12px">첫 날짜로</button></div>
+  <input class="datepick" type="date" id="datePick" min="2026-12-30" max="2027-02-28">
+ </section>
+ <section class="card">
+  <div class="row"><div><div class="muted" style="font-size:11px">TODAY'S PROGRESS</div><div class="progressnum" id="percent">0%</div></div><div class="muted" id="count" style="font-size:13px">0 / 9개 완료</div></div>
+  <div class="bar"><div class="fill" id="progress"></div></div>
+  <div class="stats"><div>공부 목표<b>11시간</b></div><div>완료 블록<b id="finished">0개</b></div><div>남은 블록<b id="remaining">9개</b></div></div>
+ </section>
+ <div class="row heading"><span>오늘의 시간표</span><span class="pill">총 11시간 공부</span></div>
+ <section class="card group">
+  <div class="subhead">아침 준비</div>
+  <div class="task"><span class="time">08:00–08:20</span><span class="name">기상 · 세면</span><span class="pill">준비</span></div>
+  <div class="task"><span class="time">08:20–08:40</span><span class="name">아침 식사</span><span class="pill">식사</span></div>
+  <div class="task"><span class="time">08:40–09:00</span><span class="name">준비 및 스카 이동</span><span class="pill">이동</span></div>
+  <div class="subhead">오전</div>
+  <label class="task"><input type="checkbox" data-id="0"><span class="time">09:00–10:30</span><span class="name">수학</span><span class="pill">90분</span></label>
+  <div class="task"><span class="time">10:30–10:40</span><span class="name">휴식</span><span class="pill">10분</span></div>
+  <label class="task"><input type="checkbox" data-id="1"><span class="time">10:40–12:10</span><span class="name">수학</span><span class="pill">90분</span></label>
+  <div class="task"><span class="time">12:10–13:10</span><span class="name">점심 및 휴식</span><span class="pill">식사</span></div>
+  <div class="subhead">오후</div>
+  <label class="task"><input type="checkbox" data-id="2"><span class="time">13:10–14:40</span><span class="name">국어</span><span class="pill">90분</span></label>
+  <div class="task"><span class="time">14:40–14:50</span><span class="name">휴식</span><span class="pill">10분</span></div>
+  <label class="task"><input type="checkbox" data-id="3"><span class="time">14:50–16:20</span><span class="name">수학</span><span class="pill">90분</span></label>
+  <div class="task"><span class="time">16:20–16:30</span><span class="name">휴식</span><span class="pill">10분</span></div>
+  <label class="task"><input type="checkbox" data-id="4"><span class="time">16:30–17:50</span><span class="name">국어</span><span class="pill">80분</span></label>
+  <div class="task"><span class="time">17:50–19:00</span><span class="name">저녁 및 휴식</span><span class="pill">식사</span></div>
+  <div class="subhead">저녁</div>
+  <label class="task"><input type="checkbox" data-id="5"><span class="time">19:00–19:30</span><span class="name">수학</span><span class="pill">30분</span></label>
+  <div class="task"><span class="time">19:30–19:40</span><span class="name">휴식</span><span class="pill">10분</span></div>
+  <label class="task"><input type="checkbox" data-id="6"><span class="time">19:40–20:50</span><span class="name">국어</span><span class="pill">70분</span></label>
+  <div class="task"><span class="time">20:50–21:00</span><span class="name">휴식</span><span class="pill">10분</span></div>
+  <label class="task"><input type="checkbox" data-id="7"><span class="time">21:00–22:00</span><span class="name">탐구 개념 강의</span><span class="pill">60분</span></label>
+  <div class="task"><span class="time">22:00–22:10</span><span class="name">휴식</span><span class="pill">10분</span></div>
+  <label class="task"><input type="checkbox" data-id="8"><span class="time">22:10–23:10</span><span class="name">영어</span><span class="pill">60분</span></label>
+  <div class="subhead">마무리 및 수면</div>
+  <div class="task"><span class="time">23:10–00:00</span><span class="name">귀가 및 취침 준비</span><span class="pill">휴식</span></div>
+  <div class="task"><span class="time">00:00–08:00</span><span class="name">수면</span><span class="pill">8시간</span></div>
+ </section>
+ <section class="card"><div style="font-weight:700;margin-bottom:12px">오늘의 메모</div><textarea id="memo" placeholder="오늘 공부한 내용이나 내일 기억할 점을 적어봐."></textarea><div class="muted" id="saveStatus" style="font-size:11px;margin-top:8px">체크 및 메모는 날짜별로 저장돼.</div></section>
+ <section class="card"><div style="font-weight:700;margin-bottom:8px">과목별 공부 목표</div><div class="subject"><span>수학</span><b>5시간</b></div><div class="subject"><span>국어</span><b>4시간</b></div><div class="subject"><span>탐구</span><b>1시간</b></div><div class="subject"><span>영어</span><b>1시간</b></div></section>
+ <div class="foot">STUDY PLANNER · 2026.12.30 — 2027.02.28</div>
+</main>
+<script>
+(()=>{
+const start=new Date(2026,11,30),end=new Date(2027,1,28);let selected=new Date(start);
+const key='study-planner-daily-v1';let store={};try{store=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+const $=id=>document.getElementById(id),days=['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];
+const fmt=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const current=()=>fmt(selected),data=()=>store[current()]||{checks:{},memo:''};
+function save(){try{localStorage.setItem(key,JSON.stringify(store));$('saveStatus').textContent='저장됨 · 이 날짜의 기록이 보관돼.'}catch(e){$('saveStatus').textContent='브라우저 저장 기능을 사용할 수 없어.'}}
+function render(){
+$('dateLabel').textContent=`${selected.getFullYear()}년 ${selected.getMonth()+1}월 ${selected.getDate()}일`;$('dayLabel').textContent=days[selected.getDay()];$('datePick').value=current();
+$('prev').disabled=selected<=start;$('next').disabled=selected>=end;
+let d=data(),done=0;document.querySelectorAll('[data-id]').forEach(el=>{el.checked=!!d.checks[el.dataset.id];el.closest('.task').classList.toggle('done',el.checked);if(el.checked)done++});
+let pct=Math.round(done/9*100);$('percent').textContent=pct+'%';$('count').textContent=done+' / 9개 완료';$('progress').style.width=pct+'%';$('finished').textContent=done+'개';$('remaining').textContent=(9-done)+'개';$('memo').value=d.memo||'';
+}
+document.querySelectorAll('[data-id]').forEach(el=>el.addEventListener('change',()=>{if(!store[current()])store[current()]={checks:{},memo:''};store[current()].checks[el.dataset.id]=el.checked;save();render()}));
+$('memo').addEventListener('input',()=>{if(!store[current()])store[current()]={checks:{},memo:''};store[current()].memo=$('memo').value;save()});
+$('prev').onclick=()=>{if(selected>start){selected.setDate(selected.getDate()-1);render()}};
+$('next').onclick=()=>{if(selected<end){selected.setDate(selected.getDate()+1);render()}};
+$('today').onclick=()=>{selected=new Date(start);render()};
+$('datePick').onchange=e=>{if(!e.target.value)return;let d=new Date(e.target.value+'T12:00:00');if(d>=start&&d<=end){selected=d;render()}};
+render();
+})();
+</script>
+</body></html>
